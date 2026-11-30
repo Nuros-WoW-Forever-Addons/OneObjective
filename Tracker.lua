@@ -296,10 +296,9 @@ local function AcquireQuestBlock(index)
                 ns:Print("Cannot open Quest Log while in combat.")
                 return
             end
-            if C_QuestLog and C_QuestLog.SetSelectedQuest then
-                C_QuestLog.SetSelectedQuest(questID)
-            end
-            if ToggleQuestLog and not (WorldMapFrame and WorldMapFrame:IsShown()) then
+            if QuestMapFrame_OpenToQuestDetails then
+                QuestMapFrame_OpenToQuestDetails(questID)
+            elseif ToggleQuestLog then
                 ToggleQuestLog()
             end
         end

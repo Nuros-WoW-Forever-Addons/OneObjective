@@ -7,7 +7,7 @@
 local addonName, ns = ...
 _G.OneObjective = ns
 
-ns.version = "0.2.5"
+ns.version = "0.2.7"
 
 ns.defaults = {
     enabled = true,

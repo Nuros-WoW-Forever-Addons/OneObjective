@@ -1,5 +1,13 @@
 # Changelog — OneObjective
 
+## [0.2.7] - 2026-11-29
+### Changed
+- **Restore Map+Quest Panel on Right-Click**: Restored `QuestMapFrame_OpenToQuestDetails(questID)` (with `ToggleQuestLog()` fallback) on Right-Click in `Tracker.lua` when out of combat (`InCombatLockdown()` guarded) so right-clicking a quest opens the Map+Quest details panel again.
+
+## [0.2.6] - 2026-11-27
+### Fixed
+- **WorldMap `SetPassThroughButtons()` Taint**: Removed `ToggleQuestLog()` from Right-Click in `Tracker.lua` (keeping `C_QuestLog.SetSelectedQuest(questID)`) so `OneObjective` never opens `WorldMapFrame` on an addon-tainted stack and never taints `QuestDataProvider` map pins.
+
 ## [0.2.5] - 2026-11-24
 ### Fixed
 - **Quest Log Category Taint**: Replaced `QuestMapFrame_OpenToQuestDetails(questID)` on Right-Click in `Tracker.lua` with `C_QuestLog.SetSelectedQuest(questID)` + `ToggleQuestLog()` to avoid tainting `QuestMapFrame` internals.

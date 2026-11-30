@@ -7,7 +7,7 @@
 ## 🎯 Overview & Scope
 
 - **Addon Name**: OneObjective
-- **Current Version**: 0.2.5
+- **Current Version**: 0.2.7
 - **Suite**: Part of the **OneSuite** family
 - **GitHub Repository**:
   - Exists: TRUE
@@ -55,6 +55,12 @@ OneObjectiveDB = {
 ---
 
 ## ✅ Recent Completed Work (Latest Spins)
+
+### Spin 0.2.7
+- **Restored Map+Quest Panel on Right-Click**: Restored `QuestMapFrame_OpenToQuestDetails(questID)` (with `ToggleQuestLog()` fallback and `InCombatLockdown()` guard) in `Tracker.lua`.
+
+### Spin 0.2.6
+- **Fixed WorldMap `SetPassThroughButtons()` Taint**: Removed `ToggleQuestLog()` from `Tracker.lua` Right-Click (retaining `C_QuestLog.SetSelectedQuest`) so `OneObjective` never opens `WorldMapFrame` from addon code and never taints `QuestDataProvider` pins.
 
 ### Spin 0.2.5
 - **Fixed Quest Log Taint**: Replaced `QuestMapFrame_OpenToQuestDetails` with `C_QuestLog.SetSelectedQuest` + `ToggleQuestLog` on Right-Click in `Tracker.lua` so `QuestMapFrame` is never tainted.
